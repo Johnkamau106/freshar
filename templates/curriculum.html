@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+
+{% block title %}{{ school.name }} - Curriculum{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center hero-content">
+                <h1 class="display-4 fw-bold mb-4">Our Curriculum</h1>
+                <h2 class="h3 mb-4">Kenyan CBC Curriculum</h2>
+                <p class="lead mb-4">We follow the Competency-Based Curriculum (CBC) as prescribed by the Kenyan
+                    Ministry of Education, ensuring your child receives quality education aligned with national
+                    standards.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CBC Overview Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body p-5">
+                        <h3 class="text-center mb-4">What is CBC?</h3>
+                        <p class="lead text-center mb-4">The Competency-Based Curriculum (CBC) is Kenya's new education
+                            system designed to develop learners' competencies and skills.</p>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <i class="fas fa-check-circle text-success me-3 mt-1"
+                                        style="font-size: 1.2rem;"></i>
+                                    <div>
+                                        <h6>Competency-Based Learning</h6>
+                                        <p class="text-muted">Focus on practical skills and real-world application</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <i class="fas fa-check-circle text-success me-3 mt-1"
+                                        style="font-size: 1.2rem;"></i>
+                                    <div>
+                                        <h6>Holistic Development</h6>
+                                        <p class="text-muted">Academic, social, emotional, and physical growth</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <i class="fas fa-check-circle text-success me-3 mt-1"
+                                        style="font-size: 1.2rem;"></i>
+                                    <div>
+                                        <h6>Continuous Assessment</h6>
+                                        <p class="text-muted">Regular evaluation of progress and competencies</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start">
+                                    <i class="fas fa-check-circle text-success me-3 mt-1"
+                                        style="font-size: 1.2rem;"></i>
+                                    <div>
+                                        <h6>Parental Involvement</h6>
+                                        <p class="text-muted">Active participation in child's learning journey</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Nursery Curriculum Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Nursery Curriculum (PP1 & PP2)</h2>
+            <p class="section-subtitle">Building strong foundations for early learners</p>
+        </div>
+
+        <div class="row g-4">
+            {% for subject in subjects.nursery %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon mb-3">
+                            {% if 'Language' in subject %}
+                            <i class="fas fa-language"></i>
+                            {% elif 'Mathematical' in subject %}
+                            <i class="fas fa-calculator"></i>
+                            {% elif 'Environmental' in subject %}
+                            <i class="fas fa-leaf"></i>
+                            {% elif 'Psychomotor' in subject %}
+                            <i class="fas fa-running"></i>
+                            {% elif 'Religious' in subject %}
+                            <i class="fas fa-pray"></i>
+                            {% else %}
+                            <i class="fas fa-book"></i>
+                            {% endif %}
+                        </div>
+                        <h5 class="card-title">{{ subject }}</h5>
+                        <p class="card-text text-muted">
+                            {% if 'Language' in subject %}
+                            Developing communication skills through listening, speaking, reading, and writing
+                            activities.
+                            {% elif 'Mathematical' in subject %}
+                            Building number sense, patterns, shapes, and basic mathematical concepts through play.
+                            {% elif 'Environmental' in subject %}
+                            Exploring the world around us, nature, and basic scientific concepts.
+                            {% elif 'Psychomotor' in subject %}
+                            Developing physical skills, coordination, and creative expression through movement and arts.
+                            {% elif 'Religious' in subject %}
+                            Teaching moral values, ethics, and spiritual development in a respectful environment.
+                            {% else %}
+                            Comprehensive learning activities designed for holistic development.
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Lower Primary Curriculum Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Lower Primary Curriculum (Grade 1-3)</h2>
+            <p class="section-subtitle">Advanced learning with structured academic development</p>
+        </div>
+
+        <div class="row g-4">
+            {% for subject in subjects.lower_primary %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100">
+                    <div class="card-body p-4 text-center">
+                        <div class="feature-icon mb-3">
+                            {% if 'Literacy' in subject %}
+                            <i class="fas fa-book-open"></i>
+                            {% elif 'Kiswahili' in subject %}
+                            <i class="fas fa-language"></i>
+                            {% elif 'English' in subject %}
+                            <i class="fas fa-font"></i>
+                            {% elif 'Mathematical' in subject %}
+                            <i class="fas fa-calculator"></i>
+                            {% elif 'Environmental' in subject %}
+                            <i class="fas fa-globe-africa"></i>
+                            {% elif 'Hygiene' in subject %}
+                            <i class="fas fa-heartbeat"></i>
+                            {% elif 'Religious' in subject %}
+                            <i class="fas fa-pray"></i>
+                            {% elif 'Movement' in subject %}
+                            <i class="fas fa-music"></i>
+                            {% else %}
+                            <i class="fas fa-graduation-cap"></i>
+                            {% endif %}
+                        </div>
+                        <h5 class="card-title">{{ subject }}</h5>
+                        <p class="card-text text-muted">
+                            {% if 'Literacy' in subject %}
+                            Comprehensive reading and writing skills development in both English and Kiswahili.
+                            {% elif 'Kiswahili' in subject %}
+                            Mastering Kenya's national language through structured learning activities.
+                            {% elif 'English' in subject %}
+                            Building strong English language foundation for global communication.
+                            {% elif 'Mathematical' in subject %}
+                            Advanced mathematical concepts, problem-solving, and logical thinking skills.
+                            {% elif 'Environmental' in subject %}
+                            Understanding our environment, social studies, and basic science concepts.
+                            {% elif 'Hygiene' in subject %}
+                            Health education, nutrition, and personal hygiene practices.
+                            {% elif 'Religious' in subject %}
+                            Moral education, values, and spiritual development appropriate for young learners.
+                            {% elif 'Movement' in subject %}
+                            Physical education, creative arts, music, and movement activities.
+                            {% else %}
+                            Integrated learning activities promoting holistic development.
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Learning Approach Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title">Our Learning Approach</h2>
+                <p class="lead mb-4">We believe in making learning fun, engaging, and meaningful for every child.</p>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-play-circle text-primary me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h5>Play-Based Learning</h5>
+                                <p class="text-muted">Children learn best through play and hands-on activities</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-users text-primary me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h5>Individual Attention</h5>
+                                <p class="text-muted">Small class sizes ensure personalized attention for each child</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-chart-line text-primary me-3 mt-1" style="font-size: 1.5rem;"></i>
+                            <div>
+                                <h5>Progress Tracking</h5>
+                                <p class="text-muted">Regular assessment and progress reports for parents</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h4 class="card-title text-center mb-4">Assessment Methods</h4>
+                        <div class="row text-center">
+                            <div class="col-6 mb-3">
+                                <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <h6>Continuous Assessment</h6>
+                                <small class="text-muted">Ongoing evaluation</small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <h6>Project-Based</h6>
+                                <small class="text-muted">Practical assignments</small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <h6>Oral Assessment</h6>
+                                <small class="text-muted">Speaking skills</small>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="feature-icon" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </div>
+                                <h6>Written Work</h6>
+                                <small class="text-muted">Academic progress</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+    <div class="container text-center text-white">
+        <h2 class="mb-4">Ready to Start Your Child's Learning Journey?</h2>
+        <p class="lead mb-4">Join us in providing quality education under the CBC curriculum</p>
+        <a href="{{ url_for('admission') }}" class="btn btn-light btn-lg">
+            <i class="fas fa-user-plus me-2"></i>Apply for Admission
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}{{ school.name }} - Contact Us{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center hero-content">
+                <h1 class="display-4 fw-bold mb-4">Contact Us</h1>
+                <h2 class="h3 mb-4">Get in Touch</h2>
+                <p class="lead mb-4">We'd love to hear from you. Reach out to us for any inquiries about our school.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5 class="card-title">Visit Us</h5>
+                        <p class="card-text">{{ school.address }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h5 class="card-title">Call Us</h5>
+                        <p class="card-text">
+                            <a href="tel:{{ school.phone }}" class="text-decoration-none">{{ school.phone }}</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h5 class="card-title">Email Us</h5>
+                        <p class="card-text">
+                            <a href="mailto:{{ school.email }}" class="text-decoration-none">{{ school.email }}</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h3 class="mb-0"><i class="fas fa-envelope me-2"></i>Send us a Message</h3>
+                    </div>
+                    <div class="card-body p-5">
+                        <form method="POST" action="{{ url_for('submit_contact') }}">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Message *</label>
+                                    <textarea class="form-control" id="message" name="message" rows="5"
+                                        placeholder="Please tell us how we can help you..." required></textarea>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- School Hours Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">School Hours</h2>
+            <p class="section-subtitle">When you can reach us</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="fas fa-clock me-2"></i>Office Hours</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Monday - Friday:</strong> 7:00 AM - 5:00 PM</p>
+                        <p><strong>Saturday:</strong> 8:00 AM - 12:00 PM</p>
+                        <p><strong>Sunday:</strong> Closed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h4 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Class Hours</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Morning Session:</strong> 8:00 AM - 12:00 PM</p>
+                        <p><strong>Afternoon Session:</strong> 1:00 PM - 4:00 PM</p>
+                        <p><strong>Break Time:</strong> 10:00 AM - 10:30 AM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+    <div class="container text-center text-white">
+        <h2 class="mb-4">Ready to Get Started?</h2>
+        <p class="lead mb-4">Contact us today to learn more about {{ school.name }}</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{{ url_for('admission') }}" class="btn btn-light btn-lg">
+                <i class="fas fa-user-plus me-2"></i>Apply Now
+            </a>
+            <a href="tel:{{ school.phone }}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-phone me-2"></i>Call Us Now
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

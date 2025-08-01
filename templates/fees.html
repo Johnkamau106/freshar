@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block title %}{{ school.name }} - School Fees{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center hero-content">
+                <h1 class="display-4 fw-bold mb-4">School Fees</h1>
+                <h2 class="h3 mb-4">Affordable Quality Education</h2>
+                <p class="lead mb-4">Transparent fee structure with convenient M-Pesa payment options for hassle-free
+                    transactions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fee Structure Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Fee Structure</h2>
+            <p class="section-subtitle">Annual fees for the academic year 2024</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Nursery Section -->
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4 class="mb-0"><i class="fas fa-baby me-2"></i>Nursery Section</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <h5 class="text-primary">PP1</h5>
+                                    <h3 class="fw-bold text-success">KES {{ "{:,}".format(fees.nursery.pp1) }}</h3>
+                                    <small class="text-muted">Per Year</small>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <h5 class="text-primary">PP2</h5>
+                                    <h3 class="fw-bold text-success">KES {{ "{:,}".format(fees.nursery.pp2) }}</h3>
+                                    <small class="text-muted">Per Year</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <h6 class="text-primary">What's Included:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Tuition fees</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Learning materials</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Assessment reports</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Basic stationery</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lower Primary Section -->
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-header bg-secondary text-white text-center">
+                        <h4 class="mb-0"><i class="fas fa-child me-2"></i>Lower Primary Section</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <h6 class="text-primary">Grade 1</h6>
+                                    <h4 class="fw-bold text-success">KES {{ "{:,}".format(fees.lower_primary.grade1) }}
+                                    </h4>
+                                    <small class="text-muted">Per Year</small>
+                                </div>
+                            </div>
+                            <div class="col-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <h6 class="text-primary">Grade 2</h6>
+                                    <h4 class="fw-bold text-success">KES {{ "{:,}".format(fees.lower_primary.grade2) }}
+                                    </h4>
+                                    <small class="text-muted">Per Year</small>
+                                </div>
+                            </div>
+                            <div class="col-4 mb-3">
+                                <div class="text-center p-3 border rounded">
+                                    <h6 class="text-primary">Grade 3</h6>
+                                    <h4 class="fw-bold text-success">KES {{ "{:,}".format(fees.lower_primary.grade3) }}
+                                    </h4>
+                                    <small class="text-muted">Per Year</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <h6 class="text-primary">What's Included:</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Tuition fees</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Textbooks and workbooks</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Progress reports</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Basic stationery</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Library access</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Methods Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Payment Methods</h2>
+            <p class="section-subtitle">Convenient and secure payment options</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- M-Pesa Payment -->
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body p-5">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 text-center">
+                                <div class="feature-icon mb-4"
+                                    style="width: 120px; height: 120px; font-size: 3rem; margin: 0 auto;">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <h3 class="text-primary">M-Pesa Payment</h3>
+                                <p class="text-muted">Fast, secure, and convenient mobile money transfer</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="mb-3">How to Pay via M-Pesa:</h5>
+                                <div class="step-by-step">
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                            style="width: 30px; height: 30px; min-width: 30px;">
+                                            <span class="fw-bold">1</span>
+                                        </div>
+                                        <div>
+                                            <h6>Dial *334#</h6>
+                                            <p class="text-muted mb-0">Access M-Pesa menu on your phone</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                            style="width: 30px; height: 30px; min-width: 30px;">
+                                            <span class="fw-bold">2</span>
+                                        </div>
+                                        <div>
+                                            <h6>Select "Pay Bill"</h6>
+                                            <p class="text-muted mb-0">Choose option 4 for bill payment</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                            style="width: 30px; height: 30px; min-width: 30px;">
+                                            <span class="fw-bold">3</span>
+                                        </div>
+                                        <div>
+                                            <h6>Enter Business Number</h6>
+                                            <p class="text-muted mb-0">Use: <strong>123456</strong></p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                            style="width: 30px; height: 30px; min-width: 30px;">
+                                            <span class="fw-bold">4</span>
+                                        </div>
+                                        <div>
+                                            <h6>Enter Account Number</h6>
+                                            <p class="text-muted mb-0">Use student's admission number</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                            style="width: 30px; height: 30px; min-width: 30px;">
+                                            <span class="fw-bold">5</span>
+                                        </div>
+                                        <div>
+                                            <h6>Enter Amount</h6>
+                                            <p class="text-muted mb-0">Enter the fee amount to pay</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                                            style="width: 30px; height: 30px; min-width: 30px;">
+                                            <span class="fw-bold">6</span>
+                                        </div>
+                                        <div>
+                                            <h6>Confirm Payment</h6>
+                                            <p class="text-muted mb-0">Enter your M-Pesa PIN to complete</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Schedule Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Payment Schedule</h2>
+            <p class="section-subtitle">Flexible payment options to suit your needs</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h5 class="card-title">Full Payment</h5>
+                        <p class="card-text">Pay the entire year's fees at once and enjoy a 5% discount on total fees.
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-success">Recommended</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h5 class="card-title">Termly Payment</h5>
+                        <p class="card-text">Pay fees in three installments at the beginning of each term.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Popular</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <h5 class="card-title">Monthly Payment</h5>
+                        <p class="card-text">Spread payments over 12 months for easier financial planning.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-info">Flexible</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Additional Information Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h4 class="text-center mb-4">Important Information</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-primary"><i class="fas fa-info-circle me-2"></i>Payment Deadlines</h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-clock text-warning me-2"></i>Full payment: Before term starts
+                                    </li>
+                                    <li><i class="fas fa-clock text-warning me-2"></i>Termly: First week of term</li>
+                                    <li><i class="fas fa-clock text-warning me-2"></i>Monthly: 5th of each month</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-primary"><i class="fas fa-exclamation-triangle me-2"></i>Late Payment
+                                </h6>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-times text-danger me-2"></i>Late fee: KES 500 per week</li>
+                                    <li><i class="fas fa-times text-danger me-2"></i>Payment plan suspension</li>
+                                    <li><i class="fas fa-times text-danger me-2"></i>Student may be sent home</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <p class="text-muted"><strong>Note:</strong> All payments should be made through M-Pesa for
+                                proper record keeping and receipt generation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact for Payment Issues -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+    <div class="container text-center text-white">
+        <h2 class="mb-4">Need Help with Payments?</h2>
+        <p class="lead mb-4">Our finance team is here to assist you with any payment-related questions</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{{ url_for('contact') }}" class="btn btn-light btn-lg">
+                <i class="fas fa-phone me-2"></i>Contact Finance Office
+            </a>
+            <a href="tel:{{ school.phone }}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-phone me-2"></i>Call {{ school.phone }}
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
